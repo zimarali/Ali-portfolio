@@ -73,6 +73,30 @@ Maintenance scripts:
 - `npm run vendor` rebuilds `vendor/three.min.js` (three.js plus the few addons used).
 - `npm run font` regenerates `assets/name-font.json` from Fredoka. Pass a weight and characters to change it, e.g. `node tools/build-font.mjs 700 "Ramiz Ali"`.
 
+## The tank (`/aquarium/`)
+
+A separate, unlinked page: a chill aquarium meant to run all day on an old
+iPad. It's plain canvas 2D and Web Audio in `aquarium/` (no three.js, no
+modules), written in conservative JS so old Safari can run it.
+
+- The water colour, light rays, and night glow follow the local time. Fish get sleepy late at night,
+  plankton glow and react to passing fish, and an anglerfish comes out after dark.
+  The fish get fed automatically at 8:00 and 18:00.
+- Seasons: autumn leaves and spring petals float on the surface (some sink),
+  summer brings lily pads and beach balls, and winter brings snow and frosted
+  glass corners. Halloween, Christmas, New Year and Valentine's add their own touches.
+- Random events every ~20–60 s, such as the treasure chest opening, a turtle or whale
+  passing, bubble rings, two fish meeting with hearts, a puffer puffing, rain, a rainbow, or baby fish.
+- Tap a fish to see its name and personality. Tap near the top to feed, or tap elsewhere to make
+  a ripple that curious fish swim toward. The sound is generative (a water bed, slow pads,
+  kalimba plinks). It quiets down at night and is muted by the iPad's silent switch.
+- On the iPad, use Add to Home Screen for full screen and set Auto-Lock to Never.
+  The page also asks for a wake lock where the browser supports it.
+
+Testing params: `?hour=21.5`, `?date=10-31`, `?month=4`, `?season=winter`,
+`?speed=600`, `?event=turtle`, `?nointro`, `?fps=60`, `?dpr=2`. From the console,
+`tank.event('whale')`, `tank.feed()`, `tank.events`, and `tank.step(10)` (advance 10 s).
+
 ## How it fits together
 
 ```
